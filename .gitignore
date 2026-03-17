@@ -1,0 +1,18 @@
+# Build outputs
+build/
+.gradle/
+out/
+*.jar
+*.war
+*.class
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

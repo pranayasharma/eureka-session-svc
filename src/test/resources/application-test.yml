@@ -1,0 +1,8 @@
+app:
+  table-name: EurekaSessionsTest
+  aws-region: us-east-1
+  max-size-kb: 400
+  buffer-size-kb: 390
+  gsi-name: TeamProjectsIndex
+  # dynamodb-endpoint-url is set dynamically by the test via @DynamicPropertySource
+  jwt-secret: dev-secret-change-me-must-be-at-least-32-chars

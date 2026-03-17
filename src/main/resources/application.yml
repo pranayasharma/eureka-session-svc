@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+app:
+  table-name: ${TABLE_NAME:Eureka}                            # sessions, knowledge, tasks, projects
+  api-keys-table-name: ${API_KEYS_TABLE_NAME:EurekaApiKeys}  # API keys (B2C + B2B)
+  usage-table-name: ${USAGE_TABLE_NAME:EurekaUsage}          # usage tracking for billing
+  aws-region: ${AWS_REGION:us-east-1}
+  max-size-kb: 400
+  buffer-size-kb: 390
+  dynamodb-endpoint-url: ${DYNAMODB_ENDPOINT_URL:}
+  # Must match eureka-auth jwt.secret. Set JWT_SECRET env var in all environments.
+  jwt-secret: ${JWT_SECRET:dev-secret-change-me-must-be-at-least-32-chars}
+  opensearch-host: ${OPENSEARCH_HOST:localhost}
+  opensearch-port: ${OPENSEARCH_PORT:9200}
+  opensearch-use-ssl: ${OPENSEARCH_USE_SSL:false}
+  opensearch-username: ${OPENSEARCH_USERNAME:}
+  opensearch-password: ${OPENSEARCH_PASSWORD:}
+  opensearch-aws-region: ${OPENSEARCH_AWS_REGION:}
+  opensearch-search-index: ${OPENSEARCH_SEARCH_INDEX:eurekasessions}
+  opensearch-write-index: ${OPENSEARCH_WRITE_INDEX:eureka-sessions}
+
+spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+logging:
+  level:
+    eureka.api: INFO
+    eureka.dynamodb: INFO
+    eureka.opensearch: INFO
+    root: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"

@@ -1,0 +1,21 @@
+app:
+  # ── Auth ──────────────────────────────────────
+  # Must be ≥32 chars and match the secret used in eureka-auth
+  jwt-secret: dev-secret-change-me-must-be-at-least-32-chars
+
+  # ── DynamoDB ──────────────────────────────────
+  table-name: Eureka
+  api-keys-table-name: EurekaApiKeys
+  usage-table-name: EurekaUsage
+  aws-region: us-east-1
+  dynamodb-endpoint-url: http://localhost:8000
+
+  # ── OpenSearch ────────────────────────────────
+  opensearch-host: localhost
+  opensearch-port: 9200
+  opensearch-use-ssl: false
+  opensearch-username:
+  opensearch-password:
+  opensearch-aws-region:
+  opensearch-search-index: eurekasessions
+  opensearch-write-index: eureka-sessions
